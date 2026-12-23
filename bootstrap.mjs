@@ -11,7 +11,7 @@ import zlib from 'node:zlib';
 const SKILL_NAME = 'ruflo-swarm';
 const PACK_BASE = (process.env.SWARM_PACK_BASE || 'https://raw.githubusercontent.com/lccoull/ruflo-swarm/main').replace(/\/+$/, '');
 const PARTS = 10;
-const SHA256 = 'c3498f4f0c44d0ba972ba3f903bb341e3acfe441306f4f144a7e0717fdf06510';
+const SHA256 = '518e720fc448b4e6620f0031ff660aae7522b65e0f55e18e2d8069358a54669d';
 const VERSION = '1.0.0';
 
 const USAGE = `ruflo-swarm bootstrap
@@ -90,7 +90,7 @@ try {
   const parts = await Promise.all(
     Array.from({ length: PARTS }, (_, i) => fetchText(`${PACK_BASE}/pack/part-${String(i + 1).padStart(2, '0')}.txt`)),
   );
-  packed = parts.map((p) => p.trim()).join('');
+  packed = parts.join('').replace(/\s+/g, '');
 } catch (err) {
   die(`Could not download the package from ${PACK_BASE} (${err?.message || err}). Check the network connection and try again.`);
 }
